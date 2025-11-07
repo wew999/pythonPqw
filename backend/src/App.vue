@@ -14,7 +14,7 @@ const editingTask = ref(null)
 
 const updateTask = () => {
   axios.put(`${API_URL}${editingTask.value.id}/`, editingTask.value).then(() => {
-    fetchTasks()
+    fetchHappy()
     editingTask.value = null
   })
 }
@@ -39,14 +39,25 @@ const inpTime = ref(localStorage.getItem('inpFourteen') || '')
 const inpURL = ref(localStorage.getItem('inpFifteen') || '')
 const inpWeek = ref(localStorage.getItem('inpSixteen') || '')
 const files = ref([])
-const img = document.getElementById('preview');
-const reader = new FileReader();
 const imagePreview = ref('')
 let file
 const newForm = ref({
-inpinp: inpInp.value,
-inpcheck: inpCheck.value,
-inphash: inpHash.value
+  inpinp: inpInp.value,
+  inpcheck: inpCheck.value,
+  inphash: inpHash.value,
+  inpdate: inpDate.value,
+  inpdatetwo: inpDate2.value,
+  inpmail: inpMail.value,
+  inpmonth: inpMonth.value,
+  inpnum: inpNum.value,
+  inppass: inpPass.value,
+  inprad: inpRad.value,
+  inprang: inpRang.value,
+  inpsear: inpSear.value,
+  inptel: inpTel.value,
+  inptime: inpTime.value,
+  inpurl: inpURL.value,
+  inpweek: inpWeek.value
 })
 
 onMounted(() => {
@@ -56,7 +67,6 @@ onMounted(() => {
 const createTask = () => {
   axios.post(API_URL, newForm.value).then(() => {
     fetchHappy()
-    newForm.value = { title: '', description: '', status: 'todo' }
   })}
 
 
@@ -64,6 +74,7 @@ const createTask = () => {
 
 function disp() {
   dispBool.value = true
+  console.log(newForm.value)
 }
 
 
